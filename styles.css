@@ -1,0 +1,407 @@
+:root {
+  --text: #4a3b4d;
+  --text-muted: rgba(74, 59, 77, 0.65);
+  --card: #fffdfa;
+  --pink: #ff8fa3;
+  --dark-pink: #f26a82;
+  --shadow: rgba(74, 59, 77, 0.16);
+  --radius: 999px;
+  --dark-pink-edge: #c24d63;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #fff7f2 0%, #fbe4e6 45%, #e5dbf7 100%);
+  color: var(--text);
+  font-family: "Quicksand", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dark-pink);
+  outline-offset: 2px;
+}
+
+.container-box {
+  max-width: 960px;
+  padding: 24px 20px;
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pink);
+  height: 44px;
+  width: 44px;
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+}
+
+h1 {
+  font-size: 2.2rem;
+  line-height: 1;
+  font-family: "Baloo 2", sans-serif;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stats {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  padding: 8px 14px;
+  min-width: 60px;
+  align-items: center;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+.stat-number {
+  font-weight: 700;
+  color: var(--dark-pink);
+  font-family: "Baloo 2", sans-serif;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab,
+select,
+.search {
+  background: #fffdfa;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: none;
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+.tab,
+select {
+  cursor: pointer;
+}
+
+.tab {
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tab.is-active {
+  background: var(--pink);
+  color: #fff;
+}
+
+.tab:not(.is-active):hover {
+  background: #ffe3e8;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+.search {
+  flex: 1;
+  min-width: 160px;
+}
+
+.btn-add {
+  margin-left: auto;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  background: var(--dark-pink);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--dark-pink-edge);
+  transition: transform 0.2s ease;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+}
+
+.btn-add:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--dark-pink-edge);
+}
+
+.empty-text {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 0;
+}
+
+#grid {
+  display: grid;
+  margin-top: 20px;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.task-card .card {
+  width: 100%;
+  height: 100%;
+}
+
+.task-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.form-label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-family: "Baloo 2", sans-serif;
+}
+
+::placeholder {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px;
+  box-shadow: 0 2px 0 var(--shadow);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--dark-pink);
+  box-shadow: 0 0 0 0.2rem rgba(242, 106, 130, 0.25);
+  outline: none;
+}
+
+.card {
+  background: var(--card);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.type-badge {
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-radius: var(--radius);
+}
+
+.type-movie {
+  background: #e5dbf7;
+  color: #6b4fa0;
+}
+
+.type-book {
+  background: #d9f2e3;
+  color: #2f7a55;
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 12px;
+}
+
+.status-want {
+  background: #fff3c7;
+  color: #8a6b12;
+}
+
+.status-progress {
+  background: #e5dbf7;
+  color: #6b4fa0;
+}
+
+.status-done {
+  background: #d9f2e3;
+  color: #2f7a55;
+}
+
+.card-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-family: "Baloo 2", sans-serif;
+}
+
+.card-footer-row {
+  display: flex;
+  margin-top: auto;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.card-actions .btn {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.type-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+
+.toggle-btn.active {
+  background: var(--pink);
+  color: #fff;
+}
+
+.btn-save {
+  background: var(--dark-pink);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--dark-pink-edge);
+}
+
+.btn-save:hover,
+.btn-save:active {
+  background: var(--dark-pink);
+  color: #fff;
+}
+
+.modal-form {
+  width: 100%;
+  max-width: 27rem;
+}
+
+.modal-form .card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+  .site-header {
+    justify-content: center;
+    text-align: center;
+  }
+  .logo-section {
+    justify-content: center;
+  }
+  .stats {
+    width: 100%;
+    justify-content: center;
+  }
+  .stat {
+    flex: 1;
+    min-width: 0;
+  }
+  .controls select,
+  .controls .search,
+  .controls .btn-add {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 785px) {
+  .controls {
+    gap: 6px;
+    font-size: 0.85rem;
+  }
+  .tabs {
+    gap: 4px;
+  }
+  .tab,
+  select,
+  .search {
+    padding: 8px 10px;
+  }
+  .search {
+    min-width: 90px;
+  }
+  .btn-add {
+    padding: 8px 14px;
+    white-space: nowrap;
+  }
+}
